@@ -26,11 +26,12 @@ import os
 import re
 import sys
 
-# Tolerance: 50 bytes is half of the last printed digit at one-decimal
-# precision, so anything larger means the printed digit itself is wrong.
-# The post-build rewrite is single-pass and shifts the file by 1-2 bytes
-# after measuring it; 50 B absorbs that with ~25x headroom.
-EXACT_TOLERANCE_B = 50
+# Tolerance: half of the last printed digit (0.05 KB = 51.2 B) is the
+# rounding error alone, so anything larger means the printed digit itself is
+# wrong. Plus 2 B: the post-build rewrite is single-pass and shifts the file
+# by 1-2 bytes after measuring it. (A flat 50 B failed a correct 19.2 KB page
+# whose real size was 19.249 KB.)
+EXACT_TOLERANCE_B = 0.05 * 1024 + 2
 
 # content/ holds 8 markdown files (_index, contact, cv, references x fr/en)
 # plus a 404 per language: 10 pages carry a footer. A floor, not an
